@@ -1,0 +1,84 @@
+# Zed 编辑器 MCP 配置示例
+# ========================
+
+# Zed 是一个开源的代码编辑器，内置 AI 助手支持
+
+# 配置步骤：
+# 1. 打开 Zed 编辑器
+# 2. 按 Cmd/Ctrl+, 打开设置
+# 3. 在 settings.json 中添加以下配置：
+
+{
+  "assistant": {
+    "mcp": {
+      "servers": {
+        "skill-scheduler": {
+          "command": "uv",
+          "args": ["run", "python", "skill-anywhere-mcp/server.py"]
+        }
+      }
+    }
+  }
+}
+
+# 或者，在项目根目录创建 .zed/settings.json：
+
+{
+  "assistant": {
+    "mcp": {
+      "servers": {
+        "skill-scheduler": {
+          "command": "uv",
+          "args": ["run", "python", "/absolute/path/to/skill-anywhere-mcp/server.py"]
+        }
+      }
+    }
+  }
+}
+
+# 特殊路径支持：
+# 1. 用户目录：
+{
+  "assistant": {
+    "mcp": {
+      "servers": {
+        "skill-scheduler": {
+          "command": "uv",
+          "args": ["run", "python", "~/skill-anywhere-mcp/server.py"]
+        }
+      }
+    }
+  }
+}
+
+# 2. 相对路径（相对于项目根目录）：
+{
+  "assistant": {
+    "mcp": {
+      "servers": {
+        "skill-scheduler": {
+          "command": "uv",
+          "args": ["run", "python", "skill-anywhere-mcp/server.py"]
+        }
+      }
+    }
+  }
+}
+
+# 使用场景示例：
+# 1. 编写代码时，询问代码质量问题
+#    "请审查这段代码是否健壮"
+#    → AI 会调用 code-quality-checklist 技能
+
+# 2. 设计系统架构
+#    "我需要一个微服务架构方案"
+#    → AI 会调用 software-architecture 技能
+
+# 3. 编写文档
+#    "帮我写一个项目文档"
+#    → AI 会调用 writing-style-guide 技能
+
+# 注意事项：
+# - Zed 会自动重启 MCP 连接
+# - 可以在 Zed 的 AI 面板中看到 MCP 服务器状态
+# - 支持多个 MCP 服务器同时连接

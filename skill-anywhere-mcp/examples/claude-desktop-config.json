@@ -1,0 +1,24 @@
+# Claude Desktop MCP 配置示例
+# ================================
+
+# 复制此内容到您的 Claude Desktop 配置文件中
+# 配置文件位置：
+# macOS: ~/Library/Application Support/Claude/claude_desktop_config.json
+# Windows: %APPDATA%/Claude/claude_desktop_config.json
+# Linux: ~/.config/claude/claude_desktop_config.json
+
+{
+  "mcpServers": {
+    "skill-scheduler": {
+      "command": "uv",
+      "args": ["run", "python", "skill-anywhere-mcp/server.py"],
+      "env": {}
+    }
+  }
+}
+
+# 说明：
+# 1. 将上面的配置添加到您的 Claude Desktop 配置文件中
+# 2. 修改路径为您的实际项目路径
+# 3. 重启 Claude Desktop
+# 4. 尝试说："帮我规划一个复杂项目" - Claude 会自动使用我们的技能调度器！

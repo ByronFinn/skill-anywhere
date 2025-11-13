@@ -1,0 +1,52 @@
+{
+  "version": "2.0.0",
+  "description": "Claude Code Skills - 官方精选技能清单",
+  "compatibility": "anthropic-skills-v1",
+  "skills": [
+    {
+      "name": "skill-creator",
+      "title": "技能创建指南",
+      "description": "Guide for creating effective skills. This skill should be used when users want to create a new skill (or update an existing skill) that extends Claude's capabilities with specialized knowledge, workflows, or tool integrations.",
+      "tags": ["skill-development", "claude-code", "extensibility"],
+      "version": "1.0.0",
+      "source": "official",
+      "license": "Complete terms in LICENSE.txt"
+    },
+    {
+      "name": "mcp-builder",
+      "title": "MCP服务器构建指南",
+      "description": "Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools.",
+      "tags": ["mcp", "server", "integration", "protocol"],
+      "version": "1.0.0",
+      "source": "official",
+      "license": "Complete terms in LICENSE.txt"
+    },
+    {
+      "name": "internal-comms",
+      "title": "内部通信文档编写",
+      "description": "A set of resources to help write all kinds of internal communications, using the formats that company likes to use. Use this for status reports, leadership updates, 3P updates, company newsletters, FAQs, incident reports, project updates, etc.",
+      "tags": ["documentation", "communication", "enterprise"],
+      "version": "1.0.0",
+      "source": "official",
+      "license": "Complete terms in LICENSE.txt"
+    },
+    {
+      "name": "artifacts-builder",
+      "title": "复杂HTML构件构建",
+      "description": "Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui). Use for complex artifacts requiring state management, routing, or shadcn/ui components.",
+      "tags": ["html", "react", "frontend", "components"],
+      "version": "1.0.0",
+      "source": "official",
+      "license": "Complete terms in LICENSE.txt"
+    },
+    {
+      "name": "theme-factory",
+      "title": "构件主题工厂",
+      "description": "Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that can be applied to any artifact that has been creating, or can generate a new theme on-the-fly.",
+      "tags": ["theme", "styling", "design", "ui"],
+      "version": "1.0.0",
+      "source": "official",
+      "license": "Complete terms in LICENSE.txt"
+    }
+  ]
+}

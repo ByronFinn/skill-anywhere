@@ -1,0 +1,55 @@
+# Continue.dev (VS Code 扩展) MCP 配置示例
+# ===========================================
+
+# Continue.dev 是一个 VS Code 扩展，为 AI 编程助手提供 MCP 支持
+
+# 安装步骤：
+# 1. 在 VS Code 中安装 Continue.dev 扩展
+# 2. 按 Cmd/Ctrl+, 打开设置
+# 3. 搜索 "Continue MCP Servers"
+# 4. 添加以下配置：
+
+{
+  "continue.mcpServers": [
+    {
+      "name": "skill-scheduler",
+      "command": "uv",
+      "args": ["run", "python", "skill-anywhere-mcp/server.py"]
+    }
+  ]
+}
+
+# 或者，在 settings.json 中手动配置：
+
+# Windows/Linux:
+{
+  "continue.mcpServers": [
+    {
+      "name": "skill-scheduler",
+      "command": "uv",
+      "args": ["run", "python", "/path/to/skill-anywhere-mcp/server.py"]
+    }
+  ]
+}
+
+# macOS/Linux 环境变量：
+{
+  "continue.mcpServers": [
+    {
+      "name": "skill-scheduler",
+      "command": "uv",
+      "args": ["run", "python", "${env:PROJECT_PATH}/skill-anywhere-mcp/server.py"]
+    }
+  ]
+}
+
+# 使用示例：
+# 1. 安装后，Continue.dev 会自动连接到我们的 MCP 服务器
+# 2. 在聊天中说："帮我设计一个用户系统的架构"
+# 3. AI 会自动调用我们的 software-architecture 技能
+# 4. 获得专业的系统设计指导
+
+# 注意事项：
+# - 确保路径正确（使用绝对路径）
+# - 需要重新加载 VS Code 窗口
+# - 可以在状态栏看到 MCP 服务器连接状态
