@@ -1,5 +1,8 @@
 # Skill Anywhere MCP
 
+![Python](https://img.shields.io/badge/python-3.13%2B-blue.svg)
+![License](https://img.shields.io/badge/license-MIT-green.svg)
+
 **MCP Skill Scheduler - 渐进式技能加载机制（Progressive Disclosure Mechanism）**
 
 ## 📖 项目简介
@@ -31,17 +34,17 @@
 - ✅ **完整测试**：23个测试用例，100% 通过率
 - 🛠️ **基于 uv**：使用现代 Python 包管理器，快速高效
 
-## 📦 包含技能（Claude Code 官方精选）
+## 📦 包含技能（与清单一致）
 
-| 技能名称 | 描述 | 预估 Token |
-|----------|------|------------|
-| **skill-creator** | 技能创建指南（官方核心技能） | ~2,158 |
-| **mcp-builder** | MCP 服务器构建指南 | ~2,330 |
-| **internal-comms** | 内部通信文档编写 | ~1,890 |
-| **artifacts-builder** | 复杂 HTML 构件构建 | ~2,150 |
-| **theme-factory** | 构件主题工厂 | ~1,650 |
+| 技能名称 | 描述 |
+|----------|------|
+| **skill-creator** | 创建/扩展技能的最佳实践与流程指南 |
+| **mcp-builder** | 构建高质量 MCP 服务器的设计与实践 |
+| **internal-comms** | 撰写各类内部沟通文档的模板与规范 |
+| **artifacts-builder** | 使用 React/Tailwind/shadcn 构建复杂 HTML 构件 |
+| **theme-factory** | 为构件/文档应用统一主题（配色/字体） |
 
-> 💡 **最新更新**：已升级为兼容官方 Claude Code Skills，支持完整的功能和最佳实践。
+> 💡 技能目录见 `config/skills_manifest.json`，内容在 `skills/*/SKILL.md`。
 
 ## 🚀 快速开始
 
@@ -77,6 +80,11 @@ uv sync
 3. **运行服务器**
 ```bash
 uv run python server.py
+```
+
+或使用启动脚本：
+```bash
+./start.sh
 ```
 
 ### 验证安装
@@ -145,25 +153,25 @@ uv run python -c "from skill_manager import SkillManager; sm=SkillManager(); pri
 
 ### 使用示例
 
-**场景 1：项目规划**
+**场景 1：内部沟通**
 ```
-用户：帮我规划一个复杂项目
-→ AI 自动加载 task-breakdown 技能
-→ 生成完整的项目拆解方案
-```
-
-**场景 2：代码审查**
-```
-用户：请帮我审查这段代码的质量
-→ AI 自动加载 code-quality-checklist 技能
-→ 按照清单逐项检查代码
+用户：请帮我写一份本周项目状态更新
+→ AI 自动加载 internal-comms 技能
+→ 生成符合公司格式的状态报告
 ```
 
-**场景 3：系统设计**
+**场景 2：MCP 集成**
 ```
-用户：设计一个高并发的用户认证系统
-→ AI 自动加载 software-architecture 技能
-→ 提供专业的架构方案
+用户：我要为我们的服务做一个 MCP Server
+→ AI 自动加载 mcp-builder 技能
+→ 输出工具设计、连接方式与最佳实践
+```
+
+**场景 3：构件 + 主题**
+```
+用户：创建一个带路由的页面并应用统一主题
+→ AI 自动加载 artifacts-builder（构建页面）
+→ 随后加载 theme-factory（应用主题配色/字体）
 ```
 
 ### 测试 MCP 连接
@@ -180,34 +188,47 @@ uv run python examples/mcp_test_client.py
 
 ```
 skill-anywhere-mcp/
-├── pyproject.toml          # uv 项目配置
-├── uv.lock                 # 依赖锁定文件
-├── server.py              # MCP Server 入口
-├── skill_manager.py       # 技能管理器
+├── .python-version
+├── main.py
+├── pyproject.toml               # 项目配置（uv/pip 皆可）
+├── README.md
+├── server.py                    # MCP Server 入口
+├── skill_manager.py             # 技能管理器
+├── start.sh                     # 启动脚本
 ├── config/
-│   └── skills_manifest.json   # 技能清单（轻量级目录）
-├── skills/                # 技能内容目录
-│   ├── task-breakdown/
-│   │   └── content.md
-│   ├── writing-style-guide/
-│   │   └── content.md
-│   ├── software-architecture/
-│   │   └── content.md
-│   ├── code-quality-checklist/
-│   │   └── content.md
-│   └── visual-communication-basics/
-│       └── content.md
-├── tests/                 # 测试套件
-│   ├── test_skill_manager.py
-│   └── test_progressive_disclosure.py
-├── docs/                  # 文档
+│   └── skills_manifest.json     # 技能清单（轻量级目录）
+├── docs/
 │   └── MCP_CLIENT_INTEGRATION.md
-└── examples/              # 示例配置
-    ├── claude-desktop-config.json
-    ├── continue-dev-config.json
-    ├── zed-config.json
-    ├── mcp_test_client.py
-    └── README.md
+├── examples/
+│   ├── claude-desktop-config.json
+│   ├── continue-dev-config.json
+│   ├── zed-config.json
+│   ├── mcp_test_client.py
+│   └── README.md
+├── skills/                      # 技能内容目录
+│   ├── artifacts-builder/
+│   │   ├── LICENSE.txt
+│   │   ├── SKILL.md
+│   │   └── scripts/
+│   ├── internal-comms/
+│   │   ├── LICENSE.txt
+│   │   ├── SKILL.md
+│   │   └── examples/
+│   ├── mcp-builder/
+│   │   ├── LICENSE.txt
+│   │   ├── SKILL.md
+│   │   └── reference/
+│   ├── skill-creator/
+│   │   ├── LICENSE.txt
+│   │   ├── SKILL.md
+│   │   └── scripts/
+│   └── theme-factory/
+│       ├── LICENSE.txt
+│       ├── SKILL.md
+│       └── themes/
+└── tests/
+  ├── test_progressive_disclosure.py
+  └── test_skill_manager.py
 ```
 
 ## 📊 测试结果
@@ -260,9 +281,11 @@ test_skill_manager.py::TestSkillManager::test_skill_token_estimation PASSED
 
 | 用户输入 | 自动触发技能 | 触发依据 |
 |----------|--------------|----------|
-| "帮我规划项目步骤" | task-breakdown | 包含"规划"、"步骤"等关键词 |
-| "把文章写得更正式" | writing-style-guide | 包含"写作"、"风格"等关键词 |
-| "设计系统架构" | software-architecture | 包含"设计"、"架构"等关键词 |
+| "创建/扩展一个技能" | skill-creator | 包含"skill/创建/扩展/集成" 等关键词 |
+| "搭建一个 MCP 服务器" | mcp-builder | 包含"MCP/server/协议/工具" 等关键词 |
+| "写一份内部公告/周报" | internal-comms | 包含"communication/report/update" 等关键词 |
+| "构建一个多组件页面" | artifacts-builder | 包含"HTML/React/Tailwind/shadcn/路由" 等关键词 |
+| "应用统一主题样式" | theme-factory | 包含"主题/配色/字体/样式" 等关键词 |
 
 ### 3. 技能级联披露
 
@@ -335,26 +358,11 @@ uv run pytest tests/ -v
 
 ## 🤝 贡献指南
 
-欢迎提交 Issue 和 Pull Request！
-
-### 开发流程
-
-1. Fork 项目
-2. 创建特性分支
-3. 提交更改
-4. 推送到分支
-5. 创建 Pull Request
-
-### 代码规范
-
-- 遵循 PEP 8
-- 添加类型注解
-- 编写测试用例
-- 更新文档
+请阅读 [CONTRIBUTING.md](CONTRIBUTING.md) 获取开发、测试与提交 PR 的详细流程；遵循 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)。安全问题请参考 [SECURITY.md](SECURITY.md)。
 
 ## 📄 许可证
 
-MIT License
+本项目使用 MIT 许可证，详见 [LICENSE](LICENSE)。目录下各技能包的 `LICENSE.txt` 可能包含不同的条款，请分别遵循。
 
 ## 🙏 致谢
 

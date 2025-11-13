@@ -7,6 +7,25 @@ requires-python = ">=3.13"
 dependencies = [
     "mcp>=1.21.0",
 ]
+license = {file = "LICENSE"}
+authors = [
+    {name = "skill-anywhere authors"}
+]
+keywords = [
+    "mcp", "model-context-protocol", "skills", "progressive-disclosure", "agent"
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: Utilities",
+    "Operating System :: OS Independent"
+]
 
 [dependency-groups]
 dev = [
