@@ -14,12 +14,14 @@
 > **利用 MCP 的静态工具机制，构建一个"技能调度器工具"，用于按需加载对应 Skill 的完整内容。**
 
 传统 MCP 的问题：
+
 - 工具列表在会话建立时静态返回
 - 工具描述直接进入模型上下文
 - 导入过多工具 → 上下文爆炸
 - 工具描述复杂 → 模型推理负担加重
 
 我们的解决方案：
+
 - 初始上下文中只注入技能目录（非常轻量）
 - 模型自主判断何时需要某技能
 - 工具按需加载技能全文（Skill Body）
@@ -31,18 +33,18 @@
 - 📉 **上下文优化**：初始上下文仅需 ~50 tokens，加载后 ~500-1500 tokens
 - 🚀 **高性能**：技能加载时间 < 1ms
 - 🔧 **易于扩展**：添加新技能只需创建 skill.json + content.md
-- ✅ **完整测试**：23个测试用例，100% 通过率
+- ✅ **完整测试**：23 个测试用例，100% 通过率
 - 🛠️ **基于 uv**：使用现代 Python 包管理器，快速高效
 
 ## 📦 包含技能（与清单一致）
 
-| 技能名称 | 描述 |
-|----------|------|
-| **skill-creator** | 创建/扩展技能的最佳实践与流程指南 |
-| **mcp-builder** | 构建高质量 MCP 服务器的设计与实践 |
-| **internal-comms** | 撰写各类内部沟通文档的模板与规范 |
+| 技能名称              | 描述                                          |
+| --------------------- | --------------------------------------------- |
+| **skill-creator**     | 创建/扩展技能的最佳实践与流程指南             |
+| **mcp-builder**       | 构建高质量 MCP 服务器的设计与实践             |
+| **internal-comms**    | 撰写各类内部沟通文档的模板与规范              |
 | **artifacts-builder** | 使用 React/Tailwind/shadcn 构建复杂 HTML 构件 |
-| **theme-factory** | 为构件/文档应用统一主题（配色/字体） |
+| **theme-factory**     | 为构件/文档应用统一主题（配色/字体）          |
 
 > 💡 技能目录见 `config/skills_manifest.json`，内容在 `skills/*/SKILL.md`。
 
@@ -56,11 +58,13 @@
 ### 安装 uv
 
 **macOS/Linux:**
+
 ```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
 **Windows:**
+
 ```powershell
 powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
 ```
@@ -68,21 +72,25 @@ powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | ie
 ### 运行步骤
 
 1. **进入项目目录**
+
 ```bash
 cd skill-anywhere-mcp
 ```
 
 2. **同步依赖**
+
 ```bash
 uv sync
 ```
 
 3. **运行服务器**
+
 ```bash
 uv run python server.py
 ```
 
 或使用启动脚本：
+
 ```bash
 ./start.sh
 ```
@@ -104,6 +112,7 @@ uv run python -c "from skill_manager import SkillManager; sm=SkillManager(); pri
 我们支持多种 MCP 客户端：
 
 **1. Claude Desktop**
+
 ```json
 {
   "mcpServers": {
@@ -120,6 +129,7 @@ uv run python -c "from skill_manager import SkillManager; sm=SkillManager(); pri
 
 **2. Continue.dev (VS Code)**
 在 VS Code 设置中添加：
+
 ```json
 {
   "continue.mcpServers": [
@@ -134,6 +144,7 @@ uv run python -c "from skill_manager import SkillManager; sm=SkillManager(); pri
 
 **3. Zed 编辑器**
 在 Zed 设置中添加：
+
 ```json
 {
   "assistant": {
@@ -154,6 +165,7 @@ uv run python -c "from skill_manager import SkillManager; sm=SkillManager(); pri
 ### 使用示例
 
 **场景 1：内部沟通**
+
 ```
 用户：请帮我写一份本周项目状态更新
 → AI 自动加载 internal-comms 技能
@@ -161,6 +173,7 @@ uv run python -c "from skill_manager import SkillManager; sm=SkillManager(); pri
 ```
 
 **场景 2：MCP 集成**
+
 ```
 用户：我要为我们的服务做一个 MCP Server
 → AI 自动加载 mcp-builder 技能
@@ -168,6 +181,7 @@ uv run python -c "from skill_manager import SkillManager; sm=SkillManager(); pri
 ```
 
 **场景 3：构件 + 主题**
+
 ```
 用户：创建一个带路由的页面并应用统一主题
 → AI 自动加载 artifacts-builder（构建页面）
@@ -279,13 +293,13 @@ test_skill_manager.py::TestSkillManager::test_skill_token_estimation PASSED
 
 模型可以根据技能目录的描述，自主判断何时需要加载特定技能：
 
-| 用户输入 | 自动触发技能 | 触发依据 |
-|----------|--------------|----------|
-| "创建/扩展一个技能" | skill-creator | 包含"skill/创建/扩展/集成" 等关键词 |
-| "搭建一个 MCP 服务器" | mcp-builder | 包含"MCP/server/协议/工具" 等关键词 |
-| "写一份内部公告/周报" | internal-comms | 包含"communication/report/update" 等关键词 |
-| "构建一个多组件页面" | artifacts-builder | 包含"HTML/React/Tailwind/shadcn/路由" 等关键词 |
-| "应用统一主题样式" | theme-factory | 包含"主题/配色/字体/样式" 等关键词 |
+| 用户输入              | 自动触发技能      | 触发依据                                       |
+| --------------------- | ----------------- | ---------------------------------------------- |
+| "创建/扩展一个技能"   | skill-creator     | 包含"skill/创建/扩展/集成" 等关键词            |
+| "搭建一个 MCP 服务器" | mcp-builder       | 包含"MCP/server/协议/工具" 等关键词            |
+| "写一份内部公告/周报" | internal-comms    | 包含"communication/report/update" 等关键词     |
+| "构建一个多组件页面"  | artifacts-builder | 包含"HTML/React/Tailwind/shadcn/路由" 等关键词 |
+| "应用统一主题样式"    | theme-factory     | 包含"主题/配色/字体/样式" 等关键词             |
 
 ### 3. 技能级联披露
 
@@ -303,11 +317,13 @@ test_skill_manager.py::TestSkillManager::test_skill_token_estimation PASSED
 ### 添加新技能
 
 1. **创建技能目录**
+
 ```bash
 mkdir skills/my-new-skill
 ```
 
 2. **创建内容文件**
+
 ```bash
 cat > skills/my-new-skill/content.md << 'EOF'
 # 新技能标题
@@ -318,7 +334,8 @@ EOF
 ```
 
 3. **更新技能清单**
-编辑 `config/skills_manifest.json`：
+   编辑 `config/skills_manifest.json`：
+
 ```json
 {
   "skills": [
@@ -335,6 +352,7 @@ EOF
 ```
 
 4. **运行测试**
+
 ```bash
 uv run pytest tests/ -v
 ```
@@ -348,13 +366,13 @@ uv run pytest tests/ -v
 
 ## 📈 性能指标
 
-| 指标 | 数值 | 说明 |
-|------|------|------|
-| 初始上下文大小 | ~50 tokens | 仅技能目录 |
-| 技能加载时间 | < 1ms | 毫秒级响应 |
-| 单个技能内容 | 400-1700 tokens | 根据内容复杂度 |
-| 测试覆盖率 | 100% | 23 个测试用例 |
-| Python 版本 | 3.13+ | 最新特性支持 |
+| 指标           | 数值            | 说明           |
+| -------------- | --------------- | -------------- |
+| 初始上下文大小 | ~50 tokens      | 仅技能目录     |
+| 技能加载时间   | < 1ms           | 毫秒级响应     |
+| 单个技能内容   | 400-1700 tokens | 根据内容复杂度 |
+| 测试覆盖率     | 100%            | 23 个测试用例  |
+| Python 版本    | 3.13+           | 最新特性支持   |
 
 ## 🤝 贡献指南
 

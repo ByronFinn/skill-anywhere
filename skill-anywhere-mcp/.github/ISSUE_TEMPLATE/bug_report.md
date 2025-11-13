@@ -7,6 +7,7 @@ labels: bug
 ## Bug description
 
 ## Steps to reproduce
+
 1.
 2.
 
@@ -15,6 +16,7 @@ labels: bug
 ## Actual behavior
 
 ## Environment
+
 - OS:
 - Python:
 - MCP client (if any):
